@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src mdreader:; style-src mdreader: 'unsafe-inline'; img-src mdreader: mdimage: https:; base-uri 'none'; form-action 'none'">
+  <title>Markdown Reader</title>
+  <link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="vendor/marked.js"></script>
+  <script defer src="vendor/codemirror/codemirror.js"></script>
+  <script defer src="vendor/codemirror/meta.js"></script>
+  <script defer src="vendor/codemirror/xml.js"></script>
+  <script defer src="vendor/codemirror/markdown.js"></script>
+  <script defer src="vendor/codemirror/searchcursor.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header class="toolbar" aria-label="Document tools">
+    <div class="tools">
+      <button data-action="open" title="Open file (⌘O)" class="open-tool">
+        <span class="icon folder"></span><span>Open</span>
+      </button>
+      <button data-action="outline" class="icon-button" title="Toggle outline (⌘0)"
+        aria-label="Toggle outline" aria-pressed="true" disabled><span class="icon sidebar-icon"></span></button>
+    </div>
+    <div class="segment" role="group" aria-label="Document view">
+      <button data-action="preview" aria-pressed="true" title="Preview (⌘1)" disabled>Preview</button>
+      <button data-action="source" aria-pressed="false" title="Source (⌘2)" disabled>Source</button>
+    </div>
+    <div class="tools trailing">
+      <button data-action="find" class="icon-button" aria-label="Find" title="Find (⌘F)" disabled>
+        <span class="icon search-icon"></span>
+      </button>
+      <button data-action="reload" class="icon-button" aria-label="Reload file" title="Reload file (⌘R)" disabled>
+        <span class="icon reload"></span>
+      </button>
+    </div>
+  </header>
+
+  <section id="find-bar" class="find-bar" aria-label="Find in document" hidden>
+    <div class="find-field">
+      <span class="icon search-icon"></span>
+      <input id="find-input" type="search" placeholder="Find in document" aria-label="Find in document" spellcheck="false">
+      <output id="find-count" aria-live="polite"></output>
+    </div>
+    <button data-action="findPrevious" class="icon-button" aria-label="Previous result" title="Previous result"><span class="icon up"></span></button>
+    <button data-action="findNext" class="icon-button" aria-label="Next result" title="Next result"><span class="icon down"></span></button>
+    <button data-action="closeFind" class="icon-button" aria-label="Close find" title="Close find (Esc)"><span class="icon close"></span></button>
+  </section>
+
+  <main id="welcome" class="welcome">
+    <div class="welcome-card">
+      <div class="welcome-icon"><span class="icon document"></span></div>
+      <h1>Open a Markdown file</h1>
+      <p>Drop a file here or choose one from Finder.</p>
+      <button class="primary-button" data-action="open"><span class="icon folder"></span>Open File…</button>
+      <div class="welcome-shortcut" aria-label="Keyboard shortcut Command O"><kbd>⌘</kbd><kbd>O</kbd></div>
+    </div>
+  </main>
+
+  <main id="workspace" class="workspace" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Document outline">
+      <div class="sidebar-heading"><span class="icon sidebar-icon"></span><span>Outline</span></div>
+      <nav id="outline" aria-label="Headings"></nav>
+      <div id="outline-empty" class="outline-empty" hidden>No headings in this file</div>
+      <div class="sidebar-footer"><span class="icon document"></span><span id="file-length"></span></div>
+    </aside>
+    <div id="reading-pane" class="reading-pane" tabindex="-1">
+      <article id="article" class="article" aria-label="Markdown preview"></article>
+    </div>
+    <section id="source-pane" class="source-pane" aria-label="Markdown source" hidden></section>
+  </main>
+
+  <div id="drop-target" class="drop-target" hidden>
+    <span class="icon drop-icon"></span>
+    <span>Drop to open</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/artifacts/
+/dist/
+/.build/
+/.local/
+/Applications/
+/*.tgz
+node_modules/
+*.log
+.DS_Store

@@ -1,0 +1,16 @@
+{
+  "name": "md-file-native-viewer",
+  "version": "1.0.0",
+  "description": "A native Markdown reader for macOS with an npm installer",
+  "type": "module",
+  "os": ["darwin"],
+  "cpu": ["arm64", "x64"],
+  "engines": { "node": ">=18" },
+  "bin": { "mdview": "bin/mdview.js" },
+  "files": ["bin/", "dist/Markdown Reader.app/"],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "prepack": "npm run build",
+    "install:app": "npm run build && node bin/mdview.js install"
+  }
+}
