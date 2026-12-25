@@ -7,7 +7,7 @@ A native Markdown viewer with a heading outline, search, and a read-only source 
 Once the package is published, install it with Node.js 18 or later.
 
 ```sh
-npm install -g md-file-native-viewer
+npm install -g @aman.gautam55/mdview
 mdview install
 ```
 

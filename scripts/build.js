@@ -41,12 +41,13 @@ function build() {
   if (swift.status !== 0 || sdk.status !== 0) {
     throw new Error("Install the Xcode Command Line Tools with xcode-select --install.");
   }
-  const swiftOptions = ["-sdk", sdk.stdout.trim(), "-module-cache-path", join(buildDir, "module-cache")];
 
   mkdirSync(buildDir, { recursive: true });
   mkdirSync(distDir, { recursive: true });
   const stage = mkdtempSync(join(buildDir, "package-"));
   try {
+    // Precompiled Swift and Clang modules record their absolute cache path.
+    const swiftOptions = ["-sdk", sdk.stdout.trim(), "-module-cache-path", join(stage, "module-cache")];
     const app = join(stage, appName);
     const contents = join(app, "Contents");
     const resources = join(contents, "Resources");
